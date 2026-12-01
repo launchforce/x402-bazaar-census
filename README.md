@@ -1,5 +1,7 @@
 # The x402 Bazaar, measured
 
+[![ci](https://github.com/launchforce/x402-bazaar-census/actions/workflows/ci.yml/badge.svg)](https://github.com/launchforce/x402-bazaar-census/actions/workflows/ci.yml)
+
 A complete, reproducible census of the public [Coinbase x402 Bazaar](https://agentic.market)
 discovery catalog: **92,364 resources** pulled on **1 December 2026**, plus the
 script that produced it.

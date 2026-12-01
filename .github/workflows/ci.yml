@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Syntax-check the census script
+        run: node --check bazaar-census.mjs
+
+      - name: Validate the committed summary
+        run: |
+          node -e '
+            const fs = require("fs");
+            const s = JSON.parse(fs.readFileSync("data/2026-12-01.summary.json", "utf8"));
+            if (s.meta.complete_snapshot !== true) throw new Error("summary is not a complete snapshot");
+            if (s.fetched_total !== 92364) throw new Error("unexpected fetched_total: " + s.fetched_total);
+            if (s.unique_domains !== 3537) throw new Error("unexpected unique_domains");
+            if (s.calls_30d_total <= 0) throw new Error("missing call total");
+            console.log("summary ok:", s.fetched_total, "resources,", s.unique_domains, "domains");
+          '
+
+      - name: Validate the raw CSV shape
+        run: |
+          test "$(wc -l < data/2026-12-01.resources.csv | tr -d ' ')" = "92365" || { echo "unexpected row count"; exit 1; }
+          head -1 data/2026-12-01.resources.csv | grep -qx 'resource,domain,price_usdc,network,scheme,has_description,description_len,has_bazaar,has_input_example,calls_30d,payers_30d,last_called_at,last_updated' || { echo "unexpected header"; exit 1; }
+          echo "csv ok: 92,364 data rows"
+
+      - name: Validate the chart asset
+        run: |
+          test -s charts/chart-1-long-tail.png
+          file charts/chart-1-long-tail.png | grep -q 'PNG image data, 2400 x 1350' || { echo "chart is not 2400x1350 PNG"; exit 1; }
+          echo "chart ok"
