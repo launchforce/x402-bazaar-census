@@ -32,7 +32,7 @@ The script pages the public discovery API 1,000 items at a time (93 requests,
 - `data/<YYYY-MM-DD>.resources.csv` — one row per fetched item
 
 A run that fails partway writes nothing, so a partial pull cannot pass as a
-census. Re-runs are date-stamped and never overwrite an earlier day. Use
+census. Re-runs are date-stamped and never overwrite an earlier run, including a second pull on the same day (it gets a `-HHMMSS` suffix). Use
 `--max-pages N` for a quick smoke test; the summary then says
 `complete_snapshot: false`.
 
