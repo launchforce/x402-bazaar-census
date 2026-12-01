@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "generated_at": "2026-12-01T18:33:24.829Z",
+    "snapshot_date": "2026-12-01",
+    "source": "https://api.cdp.coinbase.com/platform/v2/x402/discovery/resources",
+    "page_size": 1000,
+    "pages_fetched": 93,
+    "delay_ms": 200,
+    "elapsed_ms": 62321,
+    "api_total_at_start": 92364,
+    "api_total_at_end": 92364,
+    "stopped_early": false,
+    "complete_snapshot": true,
+    "semantics": {
+      "price": "accepts[0].amount (accepts[0].maxAmountRequired for x402 v1); integer => atomic USDC / 1e6, decimal point => USD verbatim",
+      "fetched_total": "counts every item returned; unique_resources counts distinct resource URLs",
+      "zero_calls": "l30DaysTotalCalls absent from quality => counted as 0 calls",
+      "zero_payers": "l30DaysUniquePayers absent from quality => counted as 0 payers",
+      "absent_quality_block": "quality missing or empty object",
+      "domain": "URL hostname, lowercased, www retained",
+      "percentile": "linear interpolation between order statistics (type 7)",
+      "age_reference": "lastUpdated age measured at pull completion"
+    }
+  },
+  "fetched_total": 92364,
+  "unique_resources": 92077,
+  "duplicate_resource_urls": 287,
+  "top_duplicate_resources": [
+    {
+      "resource": "https://commerce-southeast.halowerk.com/v1/hr/weee-epr",
+      "fetches": 2
+    },
+    {
+      "resource": "https://commerce-south.halowerk.com/v1/it/vat-rate-profile",
+      "fetches": 2
+    },
+    {
+      "resource": "https://commerce-central.halowerk.com/v1/de/vat-rate-profile",
+      "fetches": 2
+    },
+    {
+      "resource": "https://commerce-southeast.halowerk.com/v1/hr/vat-rate-profile",
+      "fetches": 2
+    },
+    {
+      "resource": "https://commerce-south.halowerk.com/v1/it/vat-oss-eligibility",
+      "fetches": 2
+    }
+  ],
+  "unique_domains": 3537,
+  "networks": {
+    "eip155:8453": 91046,
+    "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp": 800,
+    "eip155:84532": 151,
+    "base": 146,
+    "eip155:42161": 74,
+    "xrpl:0": 60,
+    "eip155:196": 27,
+    "eip155:4663": 24,
+    "eip155:42220": 8,
+    "eip155:137": 7,
+    "kadena:mainnet01": 6,
+    "eip155:5042": 5,
+    "base-sepolia": 5,
+    "eip155:8217": 2,
+    "eip155:56": 1,
+    "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1": 1,
+    "eip155:46630": 1
+  },
+  "network_missing": 0,
+  "price_usd": {
+    "scope": "single most-quoted asset (accepts[0].asset), the only population where amount/1e6 is a USD price",
+    "asset": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "network": "eip155:8453",
+    "count": 91192,
+    "scope_share": 0.987311,
+    "excluded_other_asset": 1172,
+    "unparseable": 0,
+    "min": 0.001,
+    "p10": 0.002,
+    "p50": 0.003,
+    "p90": 0.01,
+    "max": 1000
+  },
+  "price_usd_all_quoted_assets": {
+    "note": "amount/1e6 applied to every parseable amount regardless of asset decimals; the max is a units artifact, not a USD price",
+    "count": 92364,
+    "p10": 0.002,
+    "p50": 0.003,
+    "p90": 0.012,
+    "max": 3000000000000
+  },
+  "missing_description": {
+    "count": 89,
+    "share": 0.000964
+  },
+  "description_len_lt_40": {
+    "count": 907,
+    "share": 0.00982
+  },
+  "no_bazaar_extension": {
+    "count": 0,
+    "share": 0
+  },
+  "no_input_example": {
+    "count": 0,
+    "share": 0
+  },
+  "no_concrete_request_example": {
+    "count": 6804,
+    "share": 0.073665,
+    "note": "bazaar input declares neither a body nor query params (request shape is only method/type)"
+  },
+  "absent_quality_block": {
+    "count": 0,
+    "share": 0
+  },
+  "quality_block_without_call_counts": {
+    "count": 448,
+    "share": 0.00485
+  },
+  "no_accepts": {
+    "count": 0,
+    "share": 0
+  },
+  "zero_calls_30d": {
+    "count": 503,
+    "share": 0.005446
+  },
+  "zero_payers_30d": {
+    "count": 503,
+    "share": 0.005446
+  },
+  "calls_30d_total": 4303327,
+  "last_updated_age_days": {
+    "median": 6.605,
+    "p90": 15.772,
+    "missing": 0
+  },
+  "top_domains_by_calls": [
+    {
+      "domain": "console.ax1.vc",
+      "calls_30d": 1833375,
+      "resources": 1,
+      "share_of_calls": 0.426037
+    },
+    {
+      "domain": "www.api-xpay.com",
+      "calls_30d": 1005370,
+      "resources": 13,
+      "share_of_calls": 0.233626
+    },
+    {
+      "domain": "ax1-new.vercel.app",
+      "calls_30d": 365989,
+      "resources": 1,
+      "share_of_calls": 0.085048
+    },
+    {
+      "domain": "x402.clashofcoins.com",
+      "calls_30d": 157103,
+      "resources": 2,
+      "share_of_calls": 0.036507
+    },
+    {
+      "domain": "agent.pocket.network",
+      "calls_30d": 121202,
+      "resources": 121,
+      "share_of_calls": 0.028165
+    },
+    {
+      "domain": "stormstation247.com",
+      "calls_30d": 88324,
+      "resources": 9,
+      "share_of_calls": 0.020525
+    },
+    {
+      "domain": "win.oneshotagent.com",
+      "calls_30d": 80100,
+      "resources": 100,
+      "share_of_calls": 0.018614
+    },
+    {
+      "domain": "blockrun.ai",
+      "calls_30d": 65812,
+      "resources": 168,
+      "share_of_calls": 0.015293
+    },
+    {
+      "domain": "api.zerion.io",
+      "calls_30d": 57760,
+      "resources": 15,
+      "share_of_calls": 0.013422
+    },
+    {
+      "domain": "agent-data.centorprat.workers.dev",
+      "calls_30d": 51306,
+      "resources": 46146,
+      "share_of_calls": 0.011922
+    }
+  ],
+  "top1pct_domain_call_share": {
+    "domains": 36,
+    "domains_total": 3537,
+    "calls": 4139840,
+    "calls_total": 4303327,
+    "share": 0.962009
+  }
+}
